@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 3,
+  "app": {
+    "title": "ABoVE Land Cover Viewer",
+    "subtitle": "Alaska Annual Vegetation Classification (1984–2014)",
+    "defaultYearRange": [1984, 2014],
+    "defaultYear": 1995
+  },
+  "crs": {
+    "epsg": 3338,
+    "code": "EPSG:3338",
+    "name": "NAD83 / Alaska Albers",
+    "proj4": "+proj=aea +lat_0=50 +lon_0=-154 +lat_1=55 +lat_2=65 +x_0=0 +y_0=0 +datum=NAD83 +units=m +no_defs +type=crs",
+    "extent": [-2200000, 350000, 1900000, 2700000],
+    "worldExtent": [-180, 50, -120, 74]
+  },
+  "basemaps": [
+    {
+      "id": "streets",
+      "label": "Streets",
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "maxZoom": 19,
+      "attributions": "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors"
+    },
+    {
+      "id": "topo",
+      "label": "Topo",
+      "url": "https://{a-c}.tile.opentopomap.org/{z}/{x}/{y}.png",
+      "maxZoom": 17,
+      "attributions": "Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; <a href=\"https://opentopomap.org\" target=\"_blank\" rel=\"noopener\">OpenTopoMap</a> (CC-BY-SA)"
+    },
+    {
+      "id": "satellite",
+      "label": "Satellite",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "maxZoom": 19,
+      "attributions": "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+    }
+  ],
+  "defaultBasemap": "streets",
+  "datasets": [
+    {
+      "id": "above_vegetation",
+      "label": "ABoVE Vegetation",
+      "shortLabel": "Vegetation",
+      "description": "Annual 30 m land cover classification (15 vegetation classes).",
+      "type": "cog",
+      "dataKind": "categorical",
+      "dir": "above_tifs",
+      "pattern": "*_cog.tif",
+      "includeRoot": true,
+      "yearRegex": "(?<!\\d)((?:19|20)\\d{2})(?!\\d)",
+      "temporal": true,
+      "primary": true,
+      "chartable": true,
+      "filterable": true,
+      "defaultVisible": true,
+      "defaultOpacity": 0.92,
+      "zIndex": 10,
+      "band": 1,
+      "nodata": 0,
+      "legendTitle": "Vegetation Classes",
+      "classes": [
+        {
+          "id": 0,
+          "label": "No Data",
+          "short": "NoData",
+          "color": "#d9e3ec",
+          "rgb": [0, 0, 0],
+          "desc": "Outside valid statewide mask or nodata pixel (value 0)."
+        },
+        {
+          "id": 1,
+          "label": "Evergreen Forest",
+          "short": "Evergr.",
+          "color": "#267300",
+          "rgb": [38, 115, 0],
+          "desc": "Area dominated by tall woody vegetation (> 3m tall) and over 60% canopy coverage with primarily (>75%) evergreen phenological habit (canopy maintains green foliage year-round)."
+        },
+        {
+          "id": 2,
+          "label": "Deciduous Forest",
+          "short": "Decid.",
+          "color": "#98e600",
+          "rgb": [152, 230, 0],
+          "desc": "Area dominated by tall woody vegetation (> 3m tall) and over 60% canopy coverage with primarily (>75%) deciduous phenological habit (annual cycle of leaf-on and leaf-off periods)."
+        },
+        {
+          "id": 3,
+          "label": "Mixed Forest",
+          "short": "Mixed",
+          "color": "#ffd37f",
+          "rgb": [255, 211, 127],
+          "desc": "Area dominated by tall woody vegetation (> 3m tall) and over 60% canopy coverage with neither forest type (deciduous or evergreen) exceeding over 60% of the area."
+        },
+        {
+          "id": 4,
+          "label": "Woodland",
+          "short": "Woodl.",
+          "color": "#a87000",
+          "rgb": [168, 112, 0],
+          "desc": "Area dominated by tall woody vegetation (> 3m tall) with between 30-60% canopy coverage. Frequently co-exists with peatlands and typically, but not always, evergreen in phenological habit."
+        },
+        {
+          "id": 5,
+          "label": "Low Shrub",
+          "short": "LoShrb",
+          "color": "#ffebaf",
+          "rgb": [255, 235, 175],
+          "desc": "Area dominated by dense hemi-prostrate to low-erect shrubs (5-30cm in height) with >60% area coverage. Analogous to \"prostrate dwarf-shrub\" and primarily occurring in tundra areas."
+        },
+        {
+          "id": 6,
+          "label": "Tall Shrub",
+          "short": "TaShrb",
+          "color": "#ff7d00",
+          "rgb": [255, 125, 0],
+          "desc": "Area dominated by woody vegetation between 50cm and 3m tall and shrub canopy coverage >60% coverage. Typically, but not always, deciduous phenological habit."
+        },
+        {
+          "id": 7,
+          "label": "Open Shrubs",
+          "short": "OpShrb",
+          "color": "#ff3d73",
+          "rgb": [255, 61, 115],
+          "desc": "Area with woody vegetation less than 3m tall and between 30-60% canopy coverage. Shrubs typically underlain by herbaceous or barren land cover."
+        },
+        {
+          "id": 8,
+          "label": "Herbaceous",
+          "short": "Herb.",
+          "color": "#55ff00",
+          "rgb": [85, 255, 0],
+          "desc": "Area dominated by herbaceous land cover greater than 60% land cover and tree/shrub cover less than 10%."
+        },
+        {
+          "id": 9,
+          "label": "Tussock Tundra",
+          "short": "Tussock",
+          "color": "#ffbebe",
+          "rgb": [255, 190, 190],
+          "desc": "Tundra-specific herbaceous land dominated by Eriophorum vaginatum and other tussock-forming herbaceous species, coverage over 60%."
+        },
+        {
+          "id": 10,
+          "label": "Sparsely Vegetated",
+          "short": "Sparse",
+          "color": "#cccccc",
+          "rgb": [204, 204, 204],
+          "desc": "10-30% canopy coverage, any vegetation but typically herbaceous/bryophyte, with rock underneath"
+        },
+        {
+          "id": 11,
+          "label": "Fen",
+          "short": "Fen",
+          "color": "#e8beff",
+          "rgb": [232, 190, 255],
+          "desc": "Hydrologically connected, sedge/grass dominated wetland"
+        },
+        {
+          "id": 12,
+          "label": "Bog",
+          "short": "Bog",
+          "color": "#bed2ff",
+          "rgb": [190, 210, 255],
+          "desc": "Ombrotrophic, peat and shrub dominated wetland"
+        },
+        {
+          "id": 13,
+          "label": "Shallows/littoral",
+          "short": "Shal.",
+          "color": "#ff73df",
+          "rgb": [255, 115, 223],
+          "desc": "Lakes <1m deep with some vegetation or shoreline mixed with water/land"
+        },
+        {
+          "id": 14,
+          "label": "Barren",
+          "short": "Barren",
+          "color": "#686868",
+          "rgb": [104, 104, 104],
+          "desc": "<10% vegetation, mostly rock"
+        },
+        {
+          "id": 15,
+          "label": "Water",
+          "short": "Water",
+          "color": "#0070ff",
+          "rgb": [0, 112, 255],
+          "desc": "Oceans, lakes, and rivers, either salt-water or freshwater."
+        }
+      ]
+    }
+  ]
+}

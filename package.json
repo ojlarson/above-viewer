@@ -1,0 +1,18 @@
+{
+  "name": "above-viewer-frontend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "OpenLayers 10 COG viewer bundle builder for ABoVE Land Cover Viewer.",
+  "scripts": {
+    "build": "esbuild frontend/app.js --bundle --format=esm --minify --outfile=web/app.js && node --input-type=module -e \"import fs from 'node:fs'; fs.mkdirSync('web/vendor',{recursive:true}); fs.copyFileSync('node_modules/ol/ol.css','web/vendor/ol.css');\""
+  },
+  "dependencies": {
+    "geotiff": "2.1.3",
+    "ol": "10.4.0",
+    "proj4": "2.15.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

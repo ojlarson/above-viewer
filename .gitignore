@@ -1,0 +1,34 @@
+# Raw GeoTIFF / COG data — host externally on AWS S3 or Cloudflare R2
+above_tifs/
+*.tif
+*.tiff
+*.tif.ovr
+*.aux.xml
+
+# Local overrides & temp files
+web/config.local.json
+*.log
+tmp/
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node (if added later)
+node_modules/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

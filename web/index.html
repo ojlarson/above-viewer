@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABoVE Land Cover Viewer</title>
+  <link rel="stylesheet" href="vendor/ol.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT: OpenLayers COG Map + Timeslider -->
+    <section class="map-pane" aria-label="Vegetation classification map">
+      <header class="map-topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div>
+            <h1 id="app-title">ABoVE Land Cover Viewer</h1>
+            <p class="subtitle" id="app-subtitle">Alaska Annual Vegetation Classification (1984–2014)</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="map-stage" id="map-stage">
+        <div id="map" class="ol-map-host"></div>
+
+        <!-- Floating Map Controls -->
+        <div class="map-controls" role="toolbar" aria-label="Map controls">
+          <button id="btn-zoom-in" class="icon-btn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+          <button id="btn-zoom-out" class="icon-btn" title="Zoom out (−)" aria-label="Zoom out">&minus;</button>
+          <button id="btn-reset-view" class="icon-btn" title="Fit Alaska extent (R)" aria-label="Fit extent">⌂</button>
+          <div class="ctrl-divider"></div>
+          <button id="btn-toggle-grid" class="icon-btn active" title="Toggle lat/lon graticule" aria-label="Toggle graticule" aria-pressed="true">#</button>
+        </div>
+
+        <!-- Top-right map overlays: basemap switcher + opacity -->
+        <div class="map-top-right">
+          <div class="basemap-switcher" id="basemap-switcher" role="group" aria-label="Basemap style"></div>
+          <div class="opacity-pill" title="Map layer opacity">
+            <span>Opacity</span>
+            <input id="opacity-slider" type="range" min="0.1" max="1" step="0.05" value="0.92" aria-label="Map layer opacity">
+          </div>
+        </div>
+
+        <!-- Filter Banner -->
+        <div id="filter-banner" class="filter-banner hidden">
+          <span id="filter-swatch" class="swatch"></span>
+          <span id="filter-label"></span>
+          <button id="btn-clear-filter" class="btn-link" type="button">Show all</button>
+        </div>
+
+        <!-- Unavailable Year Overlay -->
+        <div id="missing-year-overlay" class="missing-year-overlay hidden">
+          <div class="missing-card">
+            <strong id="missing-title">No Data for This Year</strong>
+            <p id="missing-desc"></p>
+          </div>
+        </div>
+
+        <!-- Live Cursor Readout -->
+        <div class="cursor-readout" id="cursor-readout">
+          <span id="cursor-coords">Hover map for coordinates &bull; Click any location to inspect</span>
+          <span id="cursor-value" class="cursor-value"></span>
+        </div>
+      </div>
+
+      <!-- Timeslider Dock -->
+      <div class="timeline-dock" aria-label="Year selector">
+        <div class="timeline-row">
+          <div class="transport">
+            <button id="btn-play" class="transport-btn play-btn" title="Play / Pause available years (Space)" aria-label="Play animation">▶</button>
+            <button id="btn-prev" class="transport-btn" title="Previous year (←)" aria-label="Previous year">‹</button>
+            <button id="btn-next" class="transport-btn" title="Next year (→)" aria-label="Next year">›</button>
+          </div>
+
+          <div class="year-readout">
+            <span id="active-year-label" class="year-big">—</span>
+          </div>
+
+          <div class="slider-wrap">
+            <input
+              type="range"
+              id="year-slider"
+              min="1984"
+              max="2014"
+              step="1"
+              value="1995"
+              aria-label="Select year from 1984 to 2014"
+            >
+            <div class="slider-ticks" id="slider-ticks" aria-hidden="true"></div>
+          </div>
+
+          <div class="speed-wrap" title="Playback speed">
+            <select id="speed-select" aria-label="Playback speed">
+              <option value="1200">0.5×</option>
+              <option value="700" selected>1×</option>
+              <option value="350">2×</option>
+              <option value="180">4×</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Selected Pixel + Time-Series Graph + Legend -->
+    <aside class="side-pane" aria-label="Pixel details and time series">
+      <div id="notice-banner" class="notice-banner hidden" role="status"></div>
+
+      <!-- Layers Card (auto-shown when multiple datasets are configured) -->
+      <section class="panel-card hidden" id="layers-card">
+        <div class="card-header">
+          <h2>Layers</h2>
+          <span class="legend-hint">Click name to focus graph</span>
+        </div>
+        <div id="layers-list" class="layers-list"></div>
+      </section>
+
+      <!-- Selected Pixel Card -->
+      <section class="panel-card" id="pixel-card">
+        <div class="card-header">
+          <h2>Selected Pixel</h2>
+        </div>
+
+        <div id="pixel-empty" class="pixel-empty">
+          <p>Click any pixel on the map to inspect its <strong>30&nbsp;m land cover history</strong> across every available year and highlight it on the chart.</p>
+          <p class="hint">Scroll to zoom in to 30&nbsp;m detail, or drag the timeline below to switch years.</p>
+        </div>
+
+        <div id="pixel-details" class="pixel-details hidden">
+          <div class="active-class-box">
+            <div class="active-class-swatch" id="detail-swatch"></div>
+            <div class="active-class-body">
+              <div class="active-class-top">
+                <span class="active-class-id" id="detail-id">ID —</span>
+                <span class="active-class-year" id="detail-year">—</span>
+              </div>
+              <div class="active-class-name" id="detail-name">—</div>
+              <p class="active-class-desc" id="detail-desc"></p>
+            </div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Lat / Lon</span>
+              <span class="meta-val" id="detail-latlon">—</span>
+            </div>
+          </div>
+
+          <div id="vector-hits" class="vector-hits hidden"></div>
+
+          <div class="stats-row" id="stats-row">
+            <div class="stat-pill"><span class="stat-num" id="stat-valid">—</span><span class="stat-lbl">valid yrs</span></div>
+            <div class="stat-pill"><span class="stat-num" id="stat-changes">—</span><span class="stat-lbl">transitions</span></div>
+            <div class="stat-pill"><span class="stat-num" id="stat-unique">—</span><span class="stat-lbl">classes</span></div>
+            <div class="stat-pill stat-wide"><span class="stat-num" id="stat-span">—</span><span class="stat-lbl">first → last</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Time-Series Graph -->
+      <section class="panel-card chart-card">
+        <div class="card-header">
+          <h2>Classification Over Time</h2>
+          <span id="chart-status" class="chart-status">Click chart to jump year</span>
+        </div>
+
+        <div class="chart-wrap" id="chart-wrap">
+          <svg id="ts-chart" viewBox="0 0 600 280" role="img" aria-label="Vegetation classification time series graph"></svg>
+          <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+        </div>
+
+        <div class="strip-wrap">
+          <div class="strip-bar" id="timeline-strip" aria-label="Annual class strip"></div>
+          <div class="strip-axis" id="strip-axis">
+            <span>1984</span>
+            <span>1990</span>
+            <span>1996</span>
+            <span>2002</span>
+            <span>2008</span>
+            <span>2014</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Legend -->
+      <section class="panel-card legend-card">
+        <div class="card-header">
+          <h2 id="legend-title">Vegetation Classes</h2>
+          <span id="legend-hint" class="legend-hint">Click to isolate on map</span>
+        </div>
+        <ul class="legend-list" id="legend-list"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
