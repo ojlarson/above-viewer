@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-23T17:20:45+00:00",
+  "generatedAt": "2026-12-23T18:28:49+00:00",
   "app": {
     "title": "ABoVE Land Cover Viewer",
     "subtitle": "Alaska Annual Vegetation Classification (1984\u20132014)",
@@ -63,7 +63,7 @@
     2014
   ],
   "datasetCount": 1,
-  "itemCount": 22,
+  "itemCount": 31,
   "datasets": [
     {
       "id": "above_vegetation",
@@ -280,7 +280,7 @@
           "desc": "Oceans, lakes, and rivers, either salt-water or freshwater."
         }
       ],
-      "itemCount": 22,
+      "itemCount": 31,
       "yearRange": [
         1984,
         2014
@@ -405,7 +405,979 @@
           "file": "ABoVE_Statewide_1985_cog.tif",
           "url": "above_tifs/ABoVE_Statewide_1985_cog.tif",
           "status": "ok",
-          "fileSize": 60831825,
+          "fileSize": 700385441,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1986,
+          "file": "ABoVE_Statewide_1986_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1986_cog.tif",
+          "status": "ok",
+          "fileSize": 700163792,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1987,
+          "file": "ABoVE_Statewide_1987_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1987_cog.tif",
+          "status": "ok",
+          "fileSize": 699979016,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1988,
+          "file": "ABoVE_Statewide_1988_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1988_cog.tif",
+          "status": "ok",
+          "fileSize": 699414517,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1989,
+          "file": "ABoVE_Statewide_1989_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1989_cog.tif",
+          "status": "ok",
+          "fileSize": 698169222,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1990,
+          "file": "ABoVE_Statewide_1990_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1990_cog.tif",
+          "status": "ok",
+          "fileSize": 697035440,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1991,
+          "file": "ABoVE_Statewide_1991_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1991_cog.tif",
+          "status": "ok",
+          "fileSize": 696410421,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1992,
+          "file": "ABoVE_Statewide_1992_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1992_cog.tif",
+          "status": "ok",
+          "fileSize": 696103620,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1993,
+          "file": "ABoVE_Statewide_1993_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1993_cog.tif",
+          "status": "ok",
+          "fileSize": 695789222,
+          "bigtiff": true,
+          "isCog": true,
+          "isTiled": true,
+          "width": 82190,
+          "height": 58120,
+          "tileWidth": 512,
+          "tileHeight": 512,
+          "samplesPerPixel": 1,
+          "bitsPerSample": [
+            8
+          ],
+          "sampleFormat": [
+            1
+          ],
+          "compression": 8,
+          "compressionName": "Deflate",
+          "predictor": 1,
+          "nodata": 0,
+          "epsg": 3338,
+          "geoAscii": "NAD83 / Alaska Albers|NAD83|",
+          "firstIfdOffset": 200,
+          "overviewCount": 7,
+          "overviews": [
+            {
+              "level": 1,
+              "width": 41095,
+              "height": 29060,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 81,
+              "tilesY": 57
+            },
+            {
+              "level": 2,
+              "width": 20548,
+              "height": 14530,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 41,
+              "tilesY": 29
+            },
+            {
+              "level": 3,
+              "width": 10274,
+              "height": 7265,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 21,
+              "tilesY": 15
+            },
+            {
+              "level": 4,
+              "width": 5137,
+              "height": 3633,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 11,
+              "tilesY": 8
+            },
+            {
+              "level": 5,
+              "width": 2569,
+              "height": 1817,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 6,
+              "tilesY": 4
+            },
+            {
+              "level": 6,
+              "width": 1285,
+              "height": 909,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 3,
+              "tilesY": 2
+            },
+            {
+              "level": 7,
+              "width": 643,
+              "height": 455,
+              "tileWidth": 512,
+              "tileHeight": 512,
+              "tilesX": 2,
+              "tilesY": 1
+            }
+          ],
+          "pixelScale": [
+            30.0,
+            30.0
+          ],
+          "origin": [
+            -861630.0,
+            2576220.0
+          ],
+          "extent": [
+            -861630.0,
+            832620.0,
+            1604070.0,
+            2576220.0
+          ]
+        },
+        {
+          "year": 1994,
+          "file": "ABoVE_Statewide_1994_cog.tif",
+          "url": "above_tifs/ABoVE_Statewide_1994_cog.tif",
+          "status": "ok",
+          "fileSize": 695340205,
           "bigtiff": true,
           "isCog": true,
           "isTiled": true,
